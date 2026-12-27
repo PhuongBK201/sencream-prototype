@@ -102,7 +102,7 @@ export default function Customizer({
                   >
                     <input
                       type="radio"
-                      name="tube-size"
+                      name="tin-size"
                       value={id}
                       checked={checked}
                       onChange={() => onSize(id)}

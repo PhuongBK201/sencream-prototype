@@ -241,7 +241,7 @@ export default function ReserveModal({
                 onClick={onDesignAnother}
                 className="mt-5 w-full rounded-full bg-ink py-3 text-sm font-bold text-cream transition-colors hover:bg-ink/90"
               >
-                Design Another Tube
+                Design Another Tin
               </button>
             </div>
           ) : (
@@ -303,7 +303,7 @@ export default function ReserveModal({
                 </div>
 
                 <fieldset>
-                  <legend className="text-xs font-semibold text-ink">This tube is… *</legend>
+                  <legend className="text-xs font-semibold text-ink">This tin is… *</legend>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {PURCHASE_PURPOSES.map((p) => (
                       <PillRadio key={p} name="purpose" value={p} checked={purpose === p} onChange={setPurpose}>
