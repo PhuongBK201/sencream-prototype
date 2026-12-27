@@ -1,6 +1,6 @@
 import { ENGRAVING_MAX, ENGRAVING_PRESETS, ENGRAVING_VND, SCENTS, SIZES, fmtVnd, toUsd } from '../data'
 import type { Scent, SizeId } from '../data'
-import TubeVisualizer from './TubeVisualizer'
+import TinVisualizer from './TinVisualizer'
 
 export type ModalMode = 'reservation' | 'quick_feedback'
 
@@ -41,13 +41,13 @@ export default function Customizer({
       <p className="text-[11px] font-bold tracking-[0.26em] text-brass uppercase">The Customizer</p>
       <h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">Craft Your Keepsake</h2>
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
-        Preview your tube in real time. At our District 1 scent bar, your brass cap is laser-engraved
+        Preview your tin in real time. At our District 1 scent bar, your brass lid is laser-engraved
         in 45 seconds while you watch.
       </p>
 
       <div className="mt-8 grid items-start gap-6 lg:grid-cols-2 lg:gap-10">
         <div className="rounded-3xl border border-hairline bg-alabaster p-6 sm:p-8">
-          <TubeVisualizer scent={scent} size={size} engravingOn={engravingOn} engravingText={engravingText} />
+          <TinVisualizer scent={scent} size={size} engravingOn={engravingOn} engravingText={engravingText} />
           <p className="mt-3 text-center text-[11px] tracking-[0.2em] text-muted uppercase">
             Live preview · {scent.name} · {size} ml
           </p>
@@ -155,7 +155,7 @@ export default function Customizer({
             {engravingOn && (
               <div className="mt-4 rounded-2xl border border-hairline bg-alabaster p-4">
                 <label htmlFor="engraving-input" className="text-xs font-semibold text-muted">
-                  Engrave your brass cap — uppercase, max {ENGRAVING_MAX} characters
+                  Engrave your brass lid — uppercase, max {ENGRAVING_MAX} characters
                 </label>
                 <div className="mt-2 flex items-center gap-3">
                   <input

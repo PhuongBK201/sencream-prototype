@@ -83,7 +83,7 @@ export default function ScentSection({ selectedId, onSelect }: Props) {
       </h2>
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
         Each scent is a place and a moment — from West Lake lotus ponds to a hidden Saigon alley
-        café. Tap a scent to preview it on your tube below.
+        café. Tap a scent to preview it on your tin below.
       </p>
       <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {SCENTS.map((s) => {

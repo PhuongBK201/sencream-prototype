@@ -54,7 +54,7 @@ export interface SizeSpec {
 
 export const SIZES: Record<SizeId, SizeSpec> = {
   '30': { ml: 30, label: 'Travel Pocket', vnd: 220000, tagline: 'Fits any mini clutch' },
-  '50': { ml: 50, label: 'Signature Tube', vnd: 320000, tagline: 'Carry-on approved', badge: 'Most Popular' },
+  '50': { ml: 50, label: 'Signature Tin', vnd: 320000, tagline: 'Carry-on approved', badge: 'Most Popular' },
 }
 
 export const ENGRAVING_VND = 50000
