@@ -76,6 +76,7 @@ export default function ReserveModal({
   const [note, setNote] = useState('')
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [submitted, setSubmitted] = useState(false)
+  const [sendFailed, setSendFailed] = useState(false)
   const panelRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -138,10 +139,13 @@ export default function ReserveModal({
     setErrors(next)
     if (Object.keys(next).length > 0) return
 
+    const trimmedContact = contact.trim()
+    const emailMirror = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedContact) ? trimmedContact : ''
     const payload: Record<string, string> = {
       'form-name': 'sencream-reservation',
       'bot-field': '',
-      contact: contact.trim(),
+      contact: trimmedContact,
+      email: emailMirror,
       buyer_region: region,
       purchase_purpose: purpose,
       discovery_channel: channel,
@@ -158,15 +162,22 @@ export default function ReserveModal({
 
     const isLocal = ['localhost', '127.0.0.1', '0.0.0.0'].includes(window.location.hostname)
     if (!isLocal) {
+      setSendFailed(false)
       try {
         const res = await fetch('/', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: new URLSearchParams(payload).toString(),
         })
-        if (!res.ok) console.warn('[SENCREAM] form endpoint returned', res.status)
+        if (!res.ok) {
+          console.warn('[SENCREAM] form endpoint returned', res.status)
+          setSendFailed(true)
+          return
+        }
       } catch (err) {
         console.warn('[SENCREAM] form endpoint unreachable', err)
+        setSendFailed(true)
+        return
       }
     }
     setSubmitted(true)
@@ -335,11 +346,20 @@ export default function ReserveModal({
 
                 <input type="text" name="bot-field" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
+                {sendFailed && (
+                  <p
+                    role="alert"
+                    className="rounded-xl border border-clay/40 bg-clay/10 px-4 py-3 text-xs font-medium text-clay"
+                  >
+                    We couldn't send your details. Please check your connection and try again —
+                    everything you typed is still here.
+                  </p>
+                )}
                 <button
                   type="submit"
                   className="w-full rounded-full bg-ink py-3.5 text-sm font-bold text-cream transition-all hover:-translate-y-0.5 hover:bg-ink/90"
                 >
-                  {mode === 'reservation' ? 'Confirm Reservation' : 'Send Feedback'}
+                  {sendFailed ? 'Try Again' : mode === 'reservation' ? 'Confirm Reservation' : 'Send Feedback'}
                 </button>
                 <p className="text-center text-[11px] text-muted">
                   We only use your details to arrange your District 1 pickup.
