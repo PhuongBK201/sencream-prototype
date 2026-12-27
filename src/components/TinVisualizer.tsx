@@ -1,6 +1,8 @@
 import { useId } from 'react'
+import type { CSSProperties } from 'react'
 import type { Scent, SizeId } from '../data'
-import { LidFacetContent, LotusEmblem } from './BrassBits'
+import tinBasePhoto from '../assets/tin-base.webp'
+import { LotusEmblem } from './BrassBits'
 
 interface Props {
   scent: Scent
@@ -9,120 +11,143 @@ interface Props {
   engravingText: string
 }
 
+// Geometry measured on the 900x900 photo crop (pixel coords = SVG viewBox units).
+const CX = 447.5
+const CY = 277
+const RX = 391
+const K = 200 / RX // lid ellipse foreshortening
+const GROOVE_CY = 353
+const GROOVE_RY = 208
+const BAND_TOP = 26
+const BAND_BOTTOM = 72
+
+const BODY_CLIP =
+  '56,360 57,400 59,430 61,460 63,490 65,520 66,550 66.5,580 67.5,610 69,630 71,655 75,680 82,710 95,735 120,750 200,757 447.5,760 695,757 775,750 800,735 813,710 820,680 824,655 826,630 827.5,610 828.5,580 829,550 830,520 832,490 834,460 836,430 838,400 839,360'
+
+const bandPath = `M 56.5 ${GROOVE_CY + BAND_TOP} A ${RX} ${GROOVE_RY} 0 0 0 838.5 ${GROOVE_CY + BAND_TOP} L 838.5 ${GROOVE_CY + BAND_BOTTOM} A ${RX} ${GROOVE_RY} 0 0 1 56.5 ${GROOVE_CY + BAND_BOTTOM} Z`
+
+const LOTUS_SCALE = 8
+
 export default function TinVisualizer({ scent, size, engravingOn, engravingText }: Props) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
-  const aluId = `alu-${uid}`
-  const lidId = `lid-${uid}`
-  const rimId = `rim-${uid}`
-  const lensClipId = `lens-${uid}`
+  const clipId = `body-${uid}`
+  const blurId = `eng-${uid}`
   const scale = size === '30' ? 0.9 : 1
+  const trimmed = engravingOn ? engravingText.trim() : ''
+  const n = trimmed.length
+  const coef = 0.62 * n + 0.16 * Math.max(0, n - 1)
+  const maxW = 1.2 * RX
+  const fs = Math.min(92, maxW / Math.max(coef, 0.62))
+  const tl = Math.min(fs * coef, maxW)
   const label = `SENCREAM ${scent.name} hand cream, ${size} ml aluminum tin with brass lid${
-    engravingOn && engravingText.trim() ? `, engraved ${engravingText.trim()}` : ''
+    trimmed ? `, engraved ${trimmed}` : ''
   }`
+  const accentStyle: CSSProperties = { mixBlendMode: 'multiply', transition: 'fill 0.5s, stroke 0.5s' }
 
   return (
-    <svg viewBox="0 0 340 360" className="mx-auto w-full max-w-105" role="img" aria-label={label}>
-      <defs>
-        <linearGradient id={aluId} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#CFCDC8" />
-          <stop offset="0.22" stopColor="#F4F2ED" />
-          <stop offset="0.5" stopColor="#E6E4DF" />
-          <stop offset="0.8" stopColor="#D5D3CE" />
-          <stop offset="1" stopColor="#C2C0BB" />
-        </linearGradient>
-        <linearGradient id={lidId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#E9D3A0" />
-          <stop offset="0.4" stopColor="#CBA96A" />
-          <stop offset="0.65" stopColor="#B89352" />
-          <stop offset="1" stopColor="#D9BC7F" />
-        </linearGradient>
-        <linearGradient id={rimId} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#8F6F3A" />
-          <stop offset="0.3" stopColor="#D9BC7F" />
-          <stop offset="0.6" stopColor="#9A7840" />
-          <stop offset="1" stopColor="#CBA96A" />
-        </linearGradient>
-        <clipPath id={lensClipId}>
-          <circle cx="262" cy="100" r="61" />
-        </clipPath>
-      </defs>
-
-      <ellipse cx="150" cy="314" rx="102" ry="12" fill="#1E3A2F" opacity="0.08" />
-
-      <g
+    <div className="mx-auto w-full max-w-[420px]" role="img" aria-label={label}>
+      <div
+        className="relative"
         style={{
           transform: `scale(${scale})`,
-          transformOrigin: '150px 312px',
+          transformOrigin: '49.7% 84.4%',
           transition: 'transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
         }}
       >
-        {/* shallow tin body wall */}
-        <path
-          d="M55,210 A95,38 0 0 0 245,210 L245,270 A95,38 0 0 1 55,270 Z"
-          fill={`url(#${aluId})`}
-          stroke="#B3B1AC"
-          strokeWidth="0.75"
-        />
-        <path d="M55,270 A95,38 0 0 0 245,270" fill="none" stroke="#A9A7A2" strokeWidth="1" opacity="0.8" />
-        <line x1="72" y1="228" x2="72" y2="286" stroke="#FFFFFF" strokeWidth="2" opacity="0.35" />
-        <line x1="228" y1="228" x2="228" y2="286" stroke="#8E8C87" strokeWidth="1" opacity="0.25" />
+        <img src={tinBasePhoto} alt="" draggable={false} className="block w-full select-none" />
+        <svg viewBox="0 0 900 900" className="absolute inset-0 h-full w-full" aria-hidden="true">
+          <defs>
+            <clipPath id={clipId}>
+              <polygon points={BODY_CLIP} />
+            </clipPath>
+            <filter id={blurId} x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="0.9" />
+            </filter>
+          </defs>
 
-        {/* scent accent band + wordmark on the wall */}
-        <path
-          d="M55,224 A95,38 0 0 0 245,224 L245,240 A95,38 0 0 1 55,240 Z"
-          style={{ fill: scent.accent, transition: 'fill 0.5s' }}
-        />
-        <text x="150" y="290" textAnchor="middle" fontFamily="'Cormorant Garamond', Georgia, serif" fontWeight="600" fontSize="12" fill="#1E3A2F" style={{ letterSpacing: '0.22em' }}>
-          SENCREAM
-        </text>
-        <text x="150" y="302" textAnchor="middle" fontFamily="'Plus Jakarta Sans', sans-serif" fontSize="7" fill="#5A655E" style={{ letterSpacing: '0.14em' }}>
-          {scent.name} · {size} ml
-        </text>
+          {/* scent accent band printed around the aluminum wall */}
+          <g clipPath={`url(#${clipId})`}>
+            <path d={bandPath} fill={scent.accent} opacity="0.95" style={accentStyle} />
+          </g>
 
-        {/* lid rim thickness */}
-        <path d="M55,210 A95,38 0 0 0 245,210 L245,217 A95,38 0 0 1 55,217 Z" fill={`url(#${rimId})`} stroke="#8F6F3A" strokeWidth="0.6" />
+          {/* lid top face, foreshortened to match the photo ellipse */}
+          <g transform={`translate(${CX} ${CY}) scale(1 ${K})`}>
+            <circle r="320" fill="none" stroke={scent.accent} strokeWidth="16" opacity="0.82" style={accentStyle} />
 
-        {/* lid top face in perspective */}
-        <g transform="translate(150 210) scale(1 0.4)">
-          <circle r="95" fill={`url(#${lidId})`} stroke="#8F6F3A" strokeWidth="1.5" />
-          <circle r="88" fill="none" stroke="#F2E4C0" strokeWidth="1" opacity="0.5" />
-          <circle r="80" fill="none" style={{ stroke: scent.accent, transition: 'stroke 0.5s' }} strokeWidth="5" opacity="0.85" />
-          <circle r="66" fill="none" stroke="#FFFFFF" strokeWidth="0.8" opacity="0.12" />
-          <text y="-46" textAnchor="middle" fontFamily="'Cormorant Garamond', Georgia, serif" fontWeight="600" fontSize="14" fill="#5E4720" opacity="0.85" style={{ letterSpacing: '0.3em' }}>
-            SENCREAM
-          </text>
-          {engravingOn && engravingText.trim() ? (
-            <g fontFamily="'Cormorant Garamond', Georgia, serif" fontWeight="600" textAnchor="middle" style={{ letterSpacing: '0.16em' }}>
-              <text x="1" y="9" fontSize="26" fill="#F0E2BC" opacity="0.9">
-                {engravingText.trim()}
+            <g fontFamily="'Cormorant Garamond', Georgia, serif" fontWeight="600" textAnchor="middle">
+              <text
+                y="-202"
+                fontSize="56"
+                style={{ letterSpacing: '0.3em' }}
+                fill="#F7EBC9"
+                opacity="0.45"
+                filter={`url(#${blurId})`}
+                transform="translate(2 3.5)"
+              >
+                SENCREAM
               </text>
-              <text x="0" y="8" fontSize="26" fill="#5E4720">
-                {engravingText.trim()}
+              <text y="-202" fontSize="56" style={{ letterSpacing: '0.3em' }} fill="#3E2C10" opacity="0.78" filter={`url(#${blurId})`}>
+                SENCREAM
               </text>
             </g>
-          ) : (
-            <g transform="translate(-36 -26) scale(1.5)">
-              <LotusEmblem />
-            </g>
-          )}
-          <text y="56" textAnchor="middle" fontFamily="'Plus Jakarta Sans', sans-serif" fontWeight="700" fontSize="12" fill="#5E4720" opacity="0.85" style={{ letterSpacing: '0.1em' }}>
-            {size} ml
-          </text>
-        </g>
-      </g>
 
-      {/* callout lens: top-down view of the brass lid */}
-      <line x1="245" y1="205" x2="262" y2="164" stroke="#B89352" strokeWidth="1" strokeDasharray="2 3" />
-      <circle cx="262" cy="100" r="66" fill="none" stroke="#E4DDD0" strokeWidth="1" />
-      <circle cx="262" cy="100" r="62" fill="#FBF9F5" stroke="#B89352" strokeWidth="1.5" />
-      <g clipPath={`url(#${lensClipId})`}>
-        <svg x="202" y="40" width="120" height="120" viewBox="0 0 120 120">
-          <LidFacetContent text={engravingOn ? engravingText : ''} gradId={`lensbrass-${uid}`} accent={scent.accent} />
+            {n > 0 ? (
+              <g fontFamily="'Cormorant Garamond', Georgia, serif" fontWeight="600" textAnchor="middle" style={{ letterSpacing: '0.16em' }}>
+                <text
+                  x="2"
+                  y="37.5"
+                  fontSize={fs}
+                  textLength={tl}
+                  lengthAdjust="spacingAndGlyphs"
+                  fill="#F7EBC9"
+                  opacity="0.5"
+                  filter={`url(#${blurId})`}
+                >
+                  {trimmed}
+                </text>
+                <text
+                  y="34"
+                  fontSize={fs}
+                  textLength={tl}
+                  lengthAdjust="spacingAndGlyphs"
+                  fill="#3E2C10"
+                  opacity="0.8"
+                  filter={`url(#${blurId})`}
+                >
+                  {trimmed}
+                </text>
+              </g>
+            ) : (
+              <>
+                <g transform="translate(2 3.5)" opacity="0.4" filter={`url(#${blurId})`}>
+                  <g transform={`translate(${-24 * LOTUS_SCALE} ${-15.5 * LOTUS_SCALE}) scale(${LOTUS_SCALE})`}>
+                    <LotusEmblem fill="#F7EBC9" />
+                  </g>
+                </g>
+                <g opacity="0.72" filter={`url(#${blurId})`}>
+                  <g transform={`translate(${-24 * LOTUS_SCALE} ${-15.5 * LOTUS_SCALE}) scale(${LOTUS_SCALE})`}>
+                    <LotusEmblem fill="#3E2C10" />
+                  </g>
+                </g>
+              </>
+            )}
+
+            <text
+              y="228"
+              textAnchor="middle"
+              fontFamily="'Plus Jakarta Sans', sans-serif"
+              fontWeight="700"
+              fontSize="38"
+              style={{ letterSpacing: '0.22em' }}
+              fill="#3E2C10"
+              opacity="0.62"
+              filter={`url(#${blurId})`}
+            >
+              {size} ml
+            </text>
+          </g>
         </svg>
-      </g>
-      <text x="262" y="182" textAnchor="middle" fontFamily="'Plus Jakarta Sans', sans-serif" fontSize="8" fill="#5A655E" style={{ letterSpacing: '0.18em' }}>
-        {engravingOn ? 'YOUR ENGRAVING' : 'LOTUS EMBLEM'}
-      </text>
-    </svg>
+      </div>
+    </div>
   )
 }

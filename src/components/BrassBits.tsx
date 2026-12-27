@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import tinLidPhoto from '../assets/tin-lid.webp'
 
 export function LotusEmblem({ fill = '#6E5527' }: { fill?: string }) {
   return (
@@ -11,61 +12,13 @@ export function LotusEmblem({ fill = '#6E5527' }: { fill?: string }) {
   )
 }
 
-export function LidFacetContent({
-  text,
-  gradId,
-  accent = '#B89352',
-}: {
-  text: string
-  gradId: string
-  accent?: string
-}) {
-  const trimmed = text.trim()
-  const fontSize = trimmed.length <= 6 ? 17 : trimmed.length <= 9 ? 14 : 11.5
-  return (
-    <>
-      <defs>
-        <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#E9D3A0" />
-          <stop offset="0.35" stopColor="#CBA96A" />
-          <stop offset="0.55" stopColor="#B89352" />
-          <stop offset="0.78" stopColor="#9A7840" />
-          <stop offset="1" stopColor="#D9BC7F" />
-        </linearGradient>
-      </defs>
-      <circle cx="60" cy="60" r="56" fill={`url(#${gradId})`} stroke="#8F6F3A" strokeWidth="1.5" />
-      <circle cx="60" cy="60" r="50" fill="none" stroke="#F2E4C0" strokeWidth="0.75" opacity="0.55" />
-      <circle cx="60" cy="60" r="46" fill="none" stroke={accent} strokeWidth="3" opacity="0.85" />
-      <g stroke="#FFFFFF" strokeWidth="0.6" opacity="0.12" fill="none">
-        <circle cx="60" cy="60" r="40" />
-        <circle cx="60" cy="60" r="32" />
-      </g>
-      {trimmed ? (
-        <g
-          fontFamily="'Cormorant Garamond', Georgia, serif"
-          fontWeight="600"
-          textAnchor="middle"
-          style={{ letterSpacing: '0.16em' }}
-        >
-          <text x="60.8" y="65.8" fontSize={fontSize} fill="#F0E2BC" opacity="0.9">
-            {trimmed}
-          </text>
-          <text x="60" y="65" fontSize={fontSize} fill="#5E4720">
-            {trimmed}
-          </text>
-        </g>
-      ) : (
-        <g transform="translate(36, 44)">
-          <LotusEmblem />
-        </g>
-      )}
-    </>
-  )
-}
+const C = 367 // center of the 734x734 top-down lid crop
+const R = 367
+const LOTUS_SCALE = 7.4
 
 export function EngravedLid({
   text,
-  accent,
+  accent = '#B89352',
   className,
 }: {
   text: string
@@ -73,15 +26,79 @@ export function EngravedLid({
   className?: string
 }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
+  const blurId = `lideng-${uid}`
   const trimmed = text.trim()
+  const n = trimmed.length
+  const coef = 0.62 * n + 0.16 * Math.max(0, n - 1)
+  const maxW = 1.15 * R
+  const fs = Math.min(96, maxW / Math.max(coef, 0.62))
+  const tl = Math.min(fs * coef, maxW)
+  const baseline = C + fs * 0.34
   return (
-    <svg
-      viewBox="0 0 120 120"
-      className={className}
+    <div
+      className={`relative aspect-square overflow-hidden rounded-full ${className ?? ''}`}
       role="img"
       aria-label={trimmed ? `Brass lid engraved with ${trimmed}` : 'Brass lid with SENCREAM lotus emblem'}
     >
-      <LidFacetContent text={text} gradId={`brass-${uid}`} accent={accent} />
-    </svg>
+      <img src={tinLidPhoto} alt="" draggable={false} className="block h-full w-full select-none" />
+      <svg viewBox="0 0 734 734" className="absolute inset-0 h-full w-full" aria-hidden="true">
+        <defs>
+          <filter id={blurId} x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="1.4" />
+          </filter>
+        </defs>
+        <circle
+          cx={C}
+          cy={C}
+          r="290"
+          fill="none"
+          stroke={accent}
+          strokeWidth="14"
+          opacity="0.85"
+          style={{ mixBlendMode: 'multiply', transition: 'stroke 0.5s' }}
+        />
+        {n > 0 ? (
+          <g fontFamily="'Cormorant Garamond', Georgia, serif" fontWeight="600" textAnchor="middle" style={{ letterSpacing: '0.16em' }}>
+            <text
+              x={C + 2}
+              y={baseline + 3}
+              fontSize={fs}
+              textLength={tl}
+              lengthAdjust="spacingAndGlyphs"
+              fill="#F7EBC9"
+              opacity="0.5"
+              filter={`url(#${blurId})`}
+            >
+              {trimmed}
+            </text>
+            <text
+              x={C}
+              y={baseline}
+              fontSize={fs}
+              textLength={tl}
+              lengthAdjust="spacingAndGlyphs"
+              fill="#3E2C10"
+              opacity="0.8"
+              filter={`url(#${blurId})`}
+            >
+              {trimmed}
+            </text>
+          </g>
+        ) : (
+          <>
+            <g transform={`translate(${C + 2} ${C + 3.5})`} opacity="0.4" filter={`url(#${blurId})`}>
+              <g transform={`translate(${-24 * LOTUS_SCALE} ${-15.5 * LOTUS_SCALE}) scale(${LOTUS_SCALE})`}>
+                <LotusEmblem fill="#F7EBC9" />
+              </g>
+            </g>
+            <g transform={`translate(${C} ${C})`} opacity="0.72" filter={`url(#${blurId})`}>
+              <g transform={`translate(${-24 * LOTUS_SCALE} ${-15.5 * LOTUS_SCALE}) scale(${LOTUS_SCALE})`}>
+                <LotusEmblem fill="#3E2C10" />
+              </g>
+            </g>
+          </>
+        )}
+      </svg>
+    </div>
   )
 }
