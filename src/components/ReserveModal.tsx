@@ -3,7 +3,7 @@ import type { FormEvent } from 'react'
 import { BUYER_REGIONS, DISCOVERY_CHANNELS, PURCHASE_PURPOSES, SIZES, fmtVnd, toUsd } from '../data'
 import type { Scent, SizeId } from '../data'
 import type { ModalMode } from './Customizer'
-import { EngravedFacet } from './BrassBits'
+import { EngravedLid } from './BrassBits'
 
 interface Props {
   mode: ModalMode
@@ -204,7 +204,7 @@ export default function ReserveModal({
 
           {submitted ? (
             <div className="text-center">
-              <EngravedFacet text={engravingOn ? engravingText : ''} className="mx-auto w-28" />
+              <EngravedLid text={engravingOn ? engravingText : ''} accent={scent.accent} className="mx-auto w-28" />
               {mode === 'reservation' ? (
                 <>
                   <p className="mt-4 text-[11px] font-bold tracking-[0.24em] text-brass uppercase">
