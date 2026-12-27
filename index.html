@@ -22,7 +22,9 @@
   </head>
   <body>
     <div id="root"></div>
-    <!-- Hidden static form so Netlify Forms detects every field at build time (React SPA). -->
+    <!-- Netlify Forms body-double for the React SPA. Requirements: method=POST + data-netlify=true,
+         field names matching the AJAX payload exactly, and "Enable form detection" in the Netlify UI
+         (Forms tab). Registration only happens at deploy time, so redeploy after enabling. -->
     <form name="sencream-reservation" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
       <input type="hidden" name="form-name" value="sencream-reservation" />
       <input name="bot-field" />
