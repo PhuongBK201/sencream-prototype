@@ -47,6 +47,9 @@ export default function TubeVisualizer({ scent, size, engravingOn, engravingText
         <clipPath id={lensClipId}>
           <circle cx="262" cy="100" r="61" />
         </clipPath>
+        <clipPath id={`label-${uid}`}>
+          <rect x="112" y="210" width="76" height="180" rx="6" />
+        </clipPath>
       </defs>
 
       <ellipse cx="150" cy="470" rx="72" ry="10" fill="#1E3A2F" opacity="0.08" />
@@ -86,8 +89,10 @@ export default function TubeVisualizer({ scent, size, engravingOn, engravingText
         <line x1="116" y1="72" x2="184" y2="72" stroke="#F2E4C0" strokeWidth="1" opacity="0.6" />
 
         <rect x="112" y="210" width="76" height="180" rx="6" fill="#FBF9F5" stroke="#E4DDD0" strokeWidth="1" />
-        <rect x="112" y="210" width="76" height="8" rx="3" style={{ fill: scent.accent, transition: 'fill 0.5s' }} />
-        <rect x="112" y="382" width="76" height="4" style={{ fill: scent.accent, transition: 'fill 0.5s' }} opacity="0.7" />
+        <g clipPath={`url(#label-${uid})`}>
+          <rect x="112" y="210" width="76" height="8" style={{ fill: scent.accent, transition: 'fill 0.5s' }} />
+          <rect x="112" y="382" width="76" height="8" style={{ fill: scent.accent, transition: 'fill 0.5s' }} opacity="0.7" />
+        </g>
         <text x="150" y="242" textAnchor="middle" fontFamily="'Cormorant Garamond', Georgia, serif" fontWeight="600" fontSize="13" fill="#1E3A2F" style={{ letterSpacing: '0.22em' }}>
           SENCREAM
         </text>

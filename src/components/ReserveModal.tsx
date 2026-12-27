@@ -82,7 +82,10 @@ export default function ReserveModal({
     const previous = document.activeElement as HTMLElement | null
     document.body.style.overflow = 'hidden'
     const panel = panelRef.current
-    panel?.querySelector<HTMLElement>('input, select, button')?.focus()
+    const firstField = panel?.querySelector<HTMLElement>(
+      'input:not([tabindex="-1"]), select, textarea',
+    )
+    ;(firstField ?? panel?.querySelector<HTMLElement>('button'))?.focus()
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
@@ -111,6 +114,10 @@ export default function ReserveModal({
       previous?.focus()
     }
   }, [onClose])
+
+  useEffect(() => {
+    if (submitted) panelRef.current?.querySelector<HTMLElement>('[data-pass-action]')?.focus()
+  }, [submitted])
 
   const engravingSummary = engravingOn
     ? engravingText.trim()
@@ -219,6 +226,7 @@ export default function ReserveModal({
               )}
               <button
                 type="button"
+                data-pass-action
                 onClick={onDesignAnother}
                 className="mt-5 w-full rounded-full bg-ink py-3 text-sm font-bold text-cream transition-colors hover:bg-ink/90"
               >
