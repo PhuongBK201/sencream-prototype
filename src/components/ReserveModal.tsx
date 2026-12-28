@@ -204,7 +204,13 @@ export default function ReserveModal({
 
           {submitted ? (
             <div className="text-center">
-              <EngravedLid text={engravingOn ? engravingText : ''} accent={scent.accent} className="mx-auto w-28" />
+              <EngravedLid
+                text={engravingOn ? engravingText : ''}
+                sizeText={`${size} ml`}
+                accent={scent.accent}
+                scentId={scent.id}
+                className="mx-auto w-28"
+              />
               {mode === 'reservation' ? (
                 <>
                   <p className="mt-4 text-[11px] font-bold tracking-[0.24em] text-brass uppercase">
