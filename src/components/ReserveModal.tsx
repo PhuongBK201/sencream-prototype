@@ -207,7 +207,6 @@ export default function ReserveModal({
               <EngravedLid
                 text={engravingOn ? engravingText : ''}
                 sizeText={`${size} ml`}
-                accent={scent.accent}
                 scentId={scent.id}
                 className="mx-auto w-28"
               />
