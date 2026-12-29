@@ -1,9 +1,9 @@
 import { useId } from 'react'
-import { RING } from '../assets/lidArt'
+import { RING, type RingLayout } from '../assets/lidArt'
 import { EngravedArcText } from './LidDesign'
 
-export const ENGRAVED_INK = '#3B290C'
-export const ENGRAVED_LIGHT = '#FDEFC6'
+export const ENGRAVED_INK = '#3E2C10'
+export const ENGRAVED_LIGHT = '#F7EBC9'
 
 export function LotusEmblem({ fill = '#6E5527' }: { fill?: string }) {
   return (
@@ -20,87 +20,65 @@ export function LotusEmblem({ fill = '#6E5527' }: { fill?: string }) {
 export function RingMark({
   R,
   text,
-  filterId,
+  layout = RING,
+  blur,
+  inkOpacity = 0.96,
+  lightOpacity,
   shadowOffset,
 }: {
   R: number
   text: string
-  filterId?: string
+  layout?: RingLayout
+  blur?: number
+  inkOpacity?: number
+  lightOpacity?: number
   shadowOffset?: [number, number]
 }) {
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
+  const filterId = blur ? `mark-${uid}` : undefined
+  const filter = blur ? (
+    <defs>
+      <filter id={filterId} x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation={blur} />
+      </filter>
+    </defs>
+  ) : null
   const trimmed = text.trim()
+  const offset = shadowOffset ?? [R * 0.007, R * 0.01]
   if (trimmed) {
     return (
-      <EngravedArcText
-        text={trimmed}
-        radius={RING.nameRadius * R}
-        fontSize={RING.nameSize * R}
-        letterSpacing={RING.nameSpacing}
-        position="bottom"
-        maxArc={RING.nameMaxArc * R}
-        fill={ENGRAVED_INK}
-        opacity={0.96}
-        filterId={filterId}
-        highlightFill={ENGRAVED_LIGHT}
-        highlightOpacity={0.85}
-        shadowOffset={shadowOffset ?? [R * 0.007, R * 0.01]}
-      />
+      <>
+        {filter}
+        <EngravedArcText
+          text={trimmed}
+          radius={layout.name.radius * R}
+          fontSize={layout.name.fontSize * R}
+          letterSpacing={layout.name.letterSpacing}
+          position="bottom"
+          maxArc={layout.name.maxArc * R}
+          fill={ENGRAVED_INK}
+          opacity={inkOpacity}
+          filterId={filterId}
+          highlightFill={ENGRAVED_LIGHT}
+          highlightOpacity={lightOpacity ?? 0.85}
+          shadowOffset={offset}
+        />
+      </>
     )
   }
-  const s = RING.emblemScale * R
+  const s = layout.emblem.scale * R
   return (
-    <g transform={`translate(0 ${RING.emblemRadius * R}) scale(${s}) translate(-24 -15.5)`}>
-      <g transform={`translate(${(R * 0.007) / s} ${(R * 0.01) / s})`} opacity={0.8}>
-        <LotusEmblem fill={ENGRAVED_LIGHT} />
+    <>
+      {filter}
+      <g transform={`translate(0 ${layout.emblem.radius * R}) scale(${s}) translate(-24 -15.5)`}>
+        <g transform={`translate(${offset[0] / s} ${offset[1] / s})`} opacity={lightOpacity ?? 0.8}>
+          <LotusEmblem fill={ENGRAVED_LIGHT} />
+        </g>
+        <g opacity={inkOpacity} filter={filterId ? `url(#${filterId})` : undefined}>
+          <LotusEmblem fill={ENGRAVED_INK} />
+        </g>
       </g>
-      <g opacity={0.96}>
-        <LotusEmblem fill={ENGRAVED_INK} />
-      </g>
-    </g>
-  )
-}
-
-// Full lid seen from above, in circle coordinates centred on (0, 0): printed label + brass ring + engraving.
-export function RingFace({ R, label, text, blur }: { R: number; label: string; text: string; blur?: number }) {
-  const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
-  const brassId = `brass-${uid}`
-  const sheenId = `sheen-${uid}`
-  const clipId = `clip-${uid}`
-  const blurId = `blur-${uid}`
-  const inner = RING.inner * R
-  return (
-    <g>
-      <defs>
-        <clipPath id={clipId}>
-          <circle r={inner} />
-        </clipPath>
-        <linearGradient id={brassId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#F6E2B4" />
-          <stop offset="0.18" stopColor="#DDBB7C" />
-          <stop offset="0.38" stopColor="#B89455" />
-          <stop offset="0.55" stopColor="#ECCF97" />
-          <stop offset="0.78" stopColor="#A58146" />
-          <stop offset="1" stopColor="#D8B678" />
-        </linearGradient>
-        <radialGradient id={sheenId} cx="0.3" cy="0.22" r="0.9">
-          <stop offset="0" stopColor="#FFF6DC" stopOpacity="0.45" />
-          <stop offset="0.45" stopColor="#FFF6DC" stopOpacity="0.04" />
-          <stop offset="1" stopColor="#4A3512" stopOpacity="0.2" />
-        </radialGradient>
-        {blur ? (
-          <filter id={blurId} x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation={blur} />
-          </filter>
-        ) : null}
-      </defs>
-      <circle r={R} fill={`url(#${brassId})`} />
-      <circle r={R} fill={`url(#${sheenId})`} />
-      <circle r={R * 0.988} fill="none" stroke="#6E5226" strokeWidth={R * 0.012} opacity={0.8} />
-      <image href={label} x={-inner} y={-inner} width={inner * 2} height={inner * 2} clipPath={`url(#${clipId})`} />
-      <circle r={inner} fill="none" stroke="#3A270C" strokeWidth={R * 0.014} opacity={0.55} />
-      <circle r={inner + R * 0.014} fill="none" stroke="#F8E9C4" strokeWidth={R * 0.005} opacity={0.35} />
-      <RingMark R={R} text={text} filterId={blur ? blurId : undefined} />
-    </g>
+    </>
   )
 }
 
