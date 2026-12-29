@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { BUYER_REGIONS, DISCOVERY_CHANNELS, PURCHASE_PURPOSES, SIZES, fmtVnd, toUsd } from '../data'
-import type { Scent, SizeId } from '../data'
+import { BUYER_REGIONS, DISCOVERY_CHANNELS, PRODUCTS, PURCHASE_PURPOSES, fmtVnd, toUsd } from '../data'
+import type { ProductId, Scent } from '../data'
 import type { ModalMode } from './Customizer'
 import { EngravedLid } from './BrassBits'
+import GiftSetVisual from './GiftSetVisual'
 
 interface Props {
   mode: ModalMode
   scent: Scent
-  size: SizeId
+  product: ProductId
   engravingOn: boolean
   engravingText: string
   totalVnd: number
@@ -61,7 +62,7 @@ function PillRadio({
 export default function ReserveModal({
   mode,
   scent,
-  size,
+  product,
   engravingOn,
   engravingText,
   totalVnd,
@@ -69,6 +70,7 @@ export default function ReserveModal({
   onClose,
   onDesignAnother,
 }: Props) {
+  const isGift = product === 'gift'
   const [contact, setContact] = useState('')
   const [region, setRegion] = useState('')
   const [purpose, setPurpose] = useState('')
@@ -125,6 +127,8 @@ export default function ReserveModal({
       ? `Yes — “${engravingText.trim()}”`
       : 'Yes — text pending'
     : 'No'
+  const scentSummary = isGift ? 'All four scents' : scent.name
+  const sizeSummary = isGift ? 'Gift Set · 4 × 30 ml' : `${product} ml ${PRODUCTS[product].sub}`
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
@@ -150,8 +154,8 @@ export default function ReserveModal({
       purchase_purpose: purpose,
       discovery_channel: channel,
       objection_or_note: note.trim(),
-      selected_scent: scent.name,
-      selected_size: `${size} ml`,
+      selected_scent: isGift ? 'Gift Set (all four scents)' : scent.name,
+      selected_size: isGift ? 'Gift Set · 4 × 30 ml' : `${product} ml`,
       engraving_enabled: engravingOn ? 'true' : 'false',
       engraving_text: engravingOn ? engravingText.trim() : '',
       total_price_vnd: String(totalVnd),
@@ -204,12 +208,11 @@ export default function ReserveModal({
 
           {submitted ? (
             <div className="text-center">
-              <EngravedLid
-                text={engravingOn ? engravingText : ''}
-                sizeText={`${size} ml`}
-                scentId={scent.id}
-                className="mx-auto w-28"
-              />
+              {isGift ? (
+                <GiftSetVisual engravingOn={engravingOn} engravingText={engravingText} className="w-44" />
+              ) : (
+                <EngravedLid text={engravingOn ? engravingText : ''} scentId={scent.id} className="mx-auto w-28" />
+              )}
               {mode === 'reservation' ? (
                 <>
                   <p className="mt-4 text-[11px] font-bold tracking-[0.24em] text-brass uppercase">
@@ -220,8 +223,8 @@ export default function ReserveModal({
                   </h2>
                   <p className="font-display text-lg text-muted italic">See You in Saigon</p>
                   <div className="mt-4 rounded-2xl border border-dashed border-brass/60 bg-alabaster p-4 text-left">
-                    <SummaryRow label="Scent" value={scent.name} />
-                    <SummaryRow label="Size" value={`${size} ml ${SIZES[size].label}`} />
+                    <SummaryRow label="Scent" value={scentSummary} />
+                    <SummaryRow label="Size" value={sizeSummary} />
                     <SummaryRow label="Engraving" value={engravingSummary} />
                     <SummaryRow label="Total" value={`${fmtVnd(totalVnd)} (~$${toUsd(totalVnd)} USD)`} strong />
                   </div>
@@ -256,8 +259,8 @@ export default function ReserveModal({
               </h2>
 
               <div className="mt-4 rounded-2xl border border-hairline bg-alabaster p-4">
-                <SummaryRow label="Scent" value={`${scent.name}`} />
-                <SummaryRow label="Size" value={`${size} ml ${SIZES[size].label}`} />
+                <SummaryRow label="Scent" value={scentSummary} />
+                <SummaryRow label="Size" value={sizeSummary} />
                 <SummaryRow label="Engraving" value={engravingSummary} />
                 <div className="my-1 h-px bg-hairline" aria-hidden="true" />
                 <SummaryRow label="Total" value={`${fmtVnd(totalVnd)} (~$${toUsd(totalVnd)} USD)`} strong />

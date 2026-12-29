@@ -1,17 +1,18 @@
-import { ENGRAVING_MAX, ENGRAVING_PRESETS, ENGRAVING_VND, SCENTS, SIZES, fmtVnd, toUsd } from '../data'
-import type { Scent, SizeId } from '../data'
+import { ENGRAVING_MAX, ENGRAVING_PRESETS, ENGRAVING_VND, PRODUCTS, SCENTS, fmtVnd, toUsd } from '../data'
+import type { ProductId, Scent } from '../data'
 import TinVisualizer from './TinVisualizer'
+import GiftSetVisual from './GiftSetVisual'
 
 export type ModalMode = 'reservation' | 'quick_feedback'
 
 interface Props {
   scent: Scent
-  size: SizeId
+  product: ProductId
   engravingOn: boolean
   engravingText: string
   totalVnd: number
   onScent: (id: string) => void
-  onSize: (size: SizeId) => void
+  onProduct: (product: ProductId) => void
   onEngravingToggle: () => void
   onEngravingText: (text: string) => void
   onOpenModal: (mode: ModalMode) => void
@@ -25,49 +26,55 @@ const sanitize = (v: string) =>
 
 export default function Customizer({
   scent,
-  size,
+  product,
   engravingOn,
   engravingText,
   totalVnd,
   onScent,
-  onSize,
+  onProduct,
   onEngravingToggle,
   onEngravingText,
   onOpenModal,
 }: Props) {
+  const isGift = product === 'gift'
   return (
     <section id="customizer" className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
       <div className="hairline mb-14" aria-hidden="true" />
       <p className="text-[11px] font-bold tracking-[0.26em] text-brass uppercase">The Customizer</p>
       <h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">Craft Your Keepsake</h2>
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
-        Preview your tin in real time. At our District 1 scent bar, your brass lid is laser-engraved
+        Preview your tin in real time. At our District 1 scent bar, your brass ring is laser-engraved
         in 45 seconds while you watch.
       </p>
 
       <div className="mt-8 grid items-start gap-6 lg:grid-cols-2 lg:gap-10">
         <div className="rounded-3xl border border-hairline bg-alabaster p-6 sm:p-8">
-          <TinVisualizer scent={scent} size={size} engravingOn={engravingOn} engravingText={engravingText} />
+          {isGift ? (
+            <GiftSetVisual engravingOn={engravingOn} engravingText={engravingText} />
+          ) : (
+            <TinVisualizer scent={scent} size={product} engravingOn={engravingOn} engravingText={engravingText} />
+          )}
           <p className="mt-3 text-center text-[11px] tracking-[0.2em] text-muted uppercase">
-            Live preview · {scent.name} · {size} ml
+            {isGift ? 'Live preview · Gift Set · 4 × 30 ml' : `Live preview · ${scent.name} · ${product} ml`}
           </p>
         </div>
 
         <div className="space-y-7">
           <fieldset>
             <legend className="text-xs font-bold tracking-[0.2em] text-muted uppercase">
-              1 · Select Scent
+              {isGift ? '1 · All Four Scents Included' : '1 · Select Scent'}
             </legend>
             <div className="mt-3 flex flex-wrap gap-2">
               {SCENTS.map((s) => {
-                const active = s.id === scent.id
+                const active = isGift || s.id === scent.id
                 return (
                   <button
                     key={s.id}
                     type="button"
                     aria-pressed={active}
+                    disabled={isGift}
                     onClick={() => onScent(s.id)}
-                    className={`flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold transition-all duration-300 ${
+                    className={`flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold transition-all duration-300 disabled:cursor-default ${
                       active
                         ? 'border-ink bg-ink text-cream'
                         : 'border-hairline bg-alabaster text-ink hover:border-brass/60'
@@ -86,38 +93,40 @@ export default function Customizer({
           </fieldset>
 
           <div>
-            <p className="text-xs font-bold tracking-[0.2em] text-muted uppercase">2 · Select Size</p>
-            <div role="radiogroup" aria-label="Select size" className="mt-3 grid grid-cols-2 gap-3">
-              {(Object.keys(SIZES) as SizeId[]).map((id) => {
-                const s = SIZES[id]
-                const checked = size === id
+            <p className="text-xs font-bold tracking-[0.2em] text-muted uppercase">2 · Select Size or Gift Set</p>
+            <div role="radiogroup" aria-label="Select size or gift set" className="mt-3 grid grid-cols-2 gap-3">
+              {(Object.keys(PRODUCTS) as ProductId[]).map((id) => {
+                const p = PRODUCTS[id]
+                const checked = product === id
                 return (
                   <label
                     key={id}
                     className={`relative cursor-pointer rounded-2xl border p-4 transition-all duration-300 ${
+                      id === 'gift' ? 'col-span-2' : ''
+                    } ${
                       checked
-                        ? 'border-ink bg-alabaster shadow-[0_14px_34px_-22px_rgba(30,58,47,0.55)]'
+                        ? 'border-ink bg-alabaster shadow-[0_14px_34px_-22px_rgba(58,26,20,0.5)]'
                         : 'border-hairline bg-cream hover:border-brass/60'
                     }`}
                   >
                     <input
                       type="radio"
-                      name="tin-size"
+                      name="tin-option"
                       value={id}
                       checked={checked}
-                      onChange={() => onSize(id)}
+                      onChange={() => onProduct(id)}
                       className="sr-only"
                     />
-                    {s.badge && (
+                    {p.badge && (
                       <span className="absolute -top-2.5 right-3 rounded-full bg-brass px-2.5 py-0.5 text-[9px] font-bold tracking-[0.14em] text-cream uppercase">
-                        {s.badge}
+                        {p.badge}
                       </span>
                     )}
-                    <span className="font-display text-2xl font-semibold">{s.ml} ml</span>
-                    <span className="block text-xs font-semibold text-muted">{s.label}</span>
-                    <span className="mt-2 block text-sm font-bold">{fmtVnd(s.vnd)}</span>
+                    <span className="font-display text-2xl font-semibold">{p.name}</span>
+                    <span className="block text-xs font-semibold text-muted">{p.sub}</span>
+                    <span className="mt-2 block text-sm font-bold">{fmtVnd(p.vnd)}</span>
                     <span className="block text-[11px] text-muted">
-                      ~${toUsd(s.vnd)} USD · {s.tagline}
+                      ~${toUsd(p.vnd)} USD · {p.tagline}
                     </span>
                   </label>
                 )
@@ -155,7 +164,10 @@ export default function Customizer({
             {engravingOn && (
               <div className="mt-4 rounded-2xl border border-hairline bg-alabaster p-4">
                 <label htmlFor="engraving-input" className="text-xs font-semibold text-muted">
-                  Engrave your brass lid — uppercase, max {ENGRAVING_MAX} characters
+                  {isGift
+                    ? 'Engrave all four brass rings — uppercase, max'
+                    : 'Engrave your brass ring — uppercase, max'}{' '}
+                  {ENGRAVING_MAX} characters
                 </label>
                 <div className="mt-2 flex items-center gap-3">
                   <input
@@ -198,7 +210,8 @@ export default function Customizer({
               <span className="font-display text-3xl font-semibold">{fmtVnd(totalVnd)}</span>
             </div>
             <p className="text-right text-xs text-muted">
-              ~${toUsd(totalVnd)} USD · {size} ml{engravingOn ? ' + engraving' : ''}
+              ~${toUsd(totalVnd)} USD · {isGift ? 'Gift Set · 4 × 30 ml' : `${product} ml`}
+              {engravingOn ? ' + engraving' : ''}
             </p>
             <button
               type="button"
@@ -220,3 +233,4 @@ export default function Customizer({
     </section>
   )
 }
+

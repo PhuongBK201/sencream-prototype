@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#F7F3EC" />
+    <meta name="theme-color" content="#F7EFE2" />
     <meta
       name="description"
-      content="Artisanal Vietnamese-scented hand cream in a recyclable aluminum tin with a solid brass lid — laser-engraved in 45 seconds. District 1, Saigon."
+      content="Artisanal Vietnamese-scented hand cream in a recyclable aluminum tin with an illustrated lid and solid brass ring — laser-engraved in 45 seconds. District 1, Saigon."
     />
     <title>SENCREAM — Take Saigon Home, Not Another Magnet</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,14 +17,12 @@
     />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E3A2F'/%3E%3Cpath d='M16 6c-2.4 4.4-2.4 9.6 0 14 2.4-4.4 2.4-9.6 0-14Zm-8 5c1 4.6 3.8 8.2 8 9.6-1.4-4.2-4.4-7.6-8-9.6Zm16 0c-3.6 2-6.6 5.4-8 9.6 4.2-1.4 7-5 8-9.6Z' fill='%23B89352'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23A8201A'/%3E%3Cpath d='M16 6c-2.4 4.4-2.4 9.6 0 14 2.4-4.4 2.4-9.6 0-14Zm-8 5c1 4.6 3.8 8.2 8 9.6-1.4-4.2-4.4-7.6-8-9.6Zm16 0c-3.6 2-6.6 5.4-8 9.6 4.2-1.4 7-5 8-9.6Z' fill='%23F8E3C8'/%3E%3C/svg%3E"
     />
   </head>
   <body>
     <div id="root"></div>
-    <!-- Netlify Forms body-double for the React SPA. Requirements: method=POST + data-netlify=true,
-         field names matching the AJAX payload exactly, and "Enable form detection" in the Netlify UI
-         (Forms tab). Registration only happens at deploy time, so redeploy after enabling. -->
+    <!-- Hidden static form so Netlify Forms detects every field at build time (React SPA). -->
     <form name="sencream-reservation" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
       <input type="hidden" name="form-name" value="sencream-reservation" />
       <input name="bot-field" />

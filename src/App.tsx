@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from 'react'
-import { ENGRAVING_VND, SCENTS, SIZES } from './data'
-import type { SizeId } from './data'
+import { ENGRAVING_VND, PRODUCTS, SCENTS } from './data'
+import type { ProductId } from './data'
 import TopBar from './components/TopBar'
 import Hero from './components/Hero'
 import ScentSection from './components/ScentSection'
@@ -11,14 +11,14 @@ import Flagship from './components/Flagship'
 
 export default function App() {
   const [scentId, setScentId] = useState(SCENTS[0].id)
-  const [size, setSize] = useState<SizeId>('50')
+  const [product, setProduct] = useState<ProductId>('50')
   const [engravingOn, setEngravingOn] = useState(false)
   const [engravingText, setEngravingText] = useState('')
   const [modal, setModal] = useState<ModalMode | null>(null)
   const loadTime = useRef(Date.now())
 
   const scent = SCENTS.find((s) => s.id === scentId) ?? SCENTS[0]
-  const totalVnd = SIZES[size].vnd + (engravingOn ? ENGRAVING_VND : 0)
+  const totalVnd = PRODUCTS[product].vnd + (engravingOn ? ENGRAVING_VND : 0)
 
   const closeModal = useCallback(() => setModal(null), [])
   const designAnother = useCallback(() => {
@@ -34,12 +34,12 @@ export default function App() {
         <ScentSection selectedId={scentId} onSelect={setScentId} />
         <Customizer
           scent={scent}
-          size={size}
+          product={product}
           engravingOn={engravingOn}
           engravingText={engravingText}
           totalVnd={totalVnd}
           onScent={setScentId}
-          onSize={setSize}
+          onProduct={setProduct}
           onEngravingToggle={() => setEngravingOn((v) => !v)}
           onEngravingText={setEngravingText}
           onOpenModal={setModal}
@@ -50,7 +50,7 @@ export default function App() {
         <ReserveModal
           mode={modal}
           scent={scent}
-          size={size}
+          product={product}
           engravingOn={engravingOn}
           engravingText={engravingText}
           totalVnd={totalVnd}
@@ -62,3 +62,4 @@ export default function App() {
     </div>
   )
 }
+

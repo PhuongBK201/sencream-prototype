@@ -14,7 +14,7 @@ export const SCENTS: Scent[] = [
     viet: 'Trà Sen Hoàng Cung',
     story: 'Misty dawn over West Lake lotus ponds, steeped with delicate green tea.',
     notes: { top: 'Dewy Lotus Petal', heart: 'Imperial Green Tea', base: 'Soft White Cedar' },
-    accent: '#7C9482',
+    accent: '#D46A80',
   },
   {
     id: 'coffee',
@@ -22,39 +22,40 @@ export const SCENTS: Scent[] = [
     viet: 'Cà Phê Trứng Dừa',
     story: 'The warm, velvety hum of a quiet Saigon morning café in a hidden alley.',
     notes: { top: 'Roasted Robusta', heart: 'Toasted Coconut Cream', base: 'Warm Vanilla Bean' },
-    accent: '#8C6239',
+    accent: '#B8722D',
   },
   {
     id: 'rice',
-    name: 'Roasted Rice Milk',
-    viet: 'Sữa Gạo Rang',
+    name: 'Vietnamese Rice',
+    viet: 'Gạo Việt',
     story: 'Comforting golden harvests of the Mekong Delta — soft, powdery, and luminous.',
     notes: { top: 'Toasted Paddy Rice', heart: 'Creamy Oat & Rice Milk', base: 'Gentle Musk' },
-    accent: '#C9B38C',
+    accent: '#D9A441',
   },
   {
     id: 'cacao',
-    name: 'Mekong Cacao',
-    viet: 'Ca Cao Mê Kông',
-    story: 'Sun-ripened single-origin Vietnamese cacao blended with bright orchard spice.',
+    name: 'Mekong Salted Cacao',
+    viet: 'Ca Cao Muối Mê Kông',
+    story: 'Sun-ripened single-origin Vietnamese cacao finished with a bright pinch of sea salt.',
     notes: { top: 'Bitter Orange Peel', heart: 'Dark Mekong Cacao', base: 'Smoked Tonka' },
-    accent: '#6B4236',
+    accent: '#A32A1E',
   },
 ]
 
-export type SizeId = '30' | '50'
+export type ProductId = '30' | '50' | 'gift'
 
-export interface SizeSpec {
-  ml: number
-  label: string
+export interface ProductSpec {
+  name: string
+  sub: string
   vnd: number
   tagline: string
   badge?: string
 }
 
-export const SIZES: Record<SizeId, SizeSpec> = {
-  '30': { ml: 30, label: 'Travel Pocket', vnd: 220000, tagline: 'Fits any mini clutch' },
-  '50': { ml: 50, label: 'Signature Tin', vnd: 320000, tagline: 'Carry-on approved', badge: 'Most Popular' },
+export const PRODUCTS: Record<ProductId, ProductSpec> = {
+  '30': { name: '30 ml', sub: 'Travel Pocket', vnd: 220000, tagline: 'Fits any mini clutch' },
+  '50': { name: '50 ml', sub: 'Signature Tin', vnd: 320000, tagline: 'Carry-on approved', badge: 'Most Popular' },
+  gift: { name: 'Gift Set', sub: '4 × 30 ml · Keepsake Box', vnd: 950000, tagline: 'All four scents in one box', badge: 'Gift-Ready' },
 }
 
 export const ENGRAVING_VND = 50000
@@ -81,3 +82,4 @@ export const DISCOVERY_CHANNELS = [
   'Hotel Concierge',
   'Instagram / TikTok',
 ]
+

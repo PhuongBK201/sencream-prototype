@@ -1,7 +1,7 @@
 const STEPS = [
-  { n: '1', title: 'Explore 4 Vietnamese Scents', note: 'Lotus tea · egg coffee · rice milk · cacao' },
+  { n: '1', title: 'Explore 4 Vietnamese Scents', note: 'Lotus tea · egg coffee · salted cacao · Vietnamese rice' },
   { n: '2', title: 'Test Non-Sticky Texture', note: 'Light, fast-absorbing, travel-ready' },
-  { n: '3', title: 'Watch Your Brass Lid Engraved in 45 Seconds', note: 'Your name, laser-etched while you watch' },
+  { n: '3', title: 'Watch Your Brass Ring Engraved in 45 Seconds', note: 'Your name, laser-etched while you watch' },
 ]
 
 export default function Flagship() {

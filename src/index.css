@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #F7F3EC;
-  --color-alabaster: #FBF9F5;
-  --color-ink: #1E3A2F;
-  --color-brass: #B89352;
-  --color-muted: #5A655E;
-  --color-hairline: #E4DDD0;
-  --color-clay: #9C4A2F;
+  --color-cream: #F7EFE2;
+  --color-alabaster: #FDF8EF;
+  --color-ink: #3A1A14;
+  --color-brass: #A8201A;
+  --color-muted: #7A655A;
+  --color-hairline: #E9D9C6;
+  --color-clay: #B4471F;
   --font-display: "Cormorant Garamond", "Times New Roman", serif;
   --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
@@ -28,7 +28,7 @@ section[id] {
 }
 
 ::selection {
-  background: rgba(184, 147, 82, 0.25);
+  background: rgba(168, 32, 26, 0.22);
 }
 
 :focus-visible {

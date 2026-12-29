@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { SCENTS } from '../data'
+import { LABEL } from '../assets/lidArt'
 
 const INGREDIENTS = [
   { name: 'Shea Butter', note: 'Comforts and softens dry hands' },
@@ -96,16 +97,17 @@ export default function ScentSection({ selectedId, onSelect }: Props) {
               aria-pressed={selected}
               className={`rounded-2xl border p-5 text-left transition-all duration-300 ${
                 selected
-                  ? 'border-brass bg-alabaster shadow-[0_14px_34px_-22px_rgba(30,58,47,0.55)]'
+                  ? 'border-brass bg-alabaster shadow-[0_14px_34px_-22px_rgba(58,26,20,0.5)]'
                   : 'border-hairline bg-cream hover:border-brass/60 hover:bg-alabaster'
               }`}
             >
               <div className="flex items-center justify-between">
                 <span
-                  className="h-3.5 w-3.5 rounded-full ring-1 ring-ink/10"
-                  style={{ backgroundColor: s.accent }}
+                  className="h-14 w-14 overflow-hidden rounded-full shadow-[0_6px_14px_-8px_rgba(60,26,18,0.5)] ring-1 ring-hairline"
                   aria-hidden="true"
-                />
+                >
+                  <img src={LABEL[s.id]} alt="" className="block h-full w-full" draggable={false} />
+                </span>
                 {selected && (
                   <span className="text-[10px] font-bold tracking-[0.18em] text-brass uppercase">
                     Selected

@@ -1,4 +1,4 @@
-import { EngravedLid } from './BrassBits'
+import GiftSetVisual from './GiftSetVisual'
 
 const BADGES = ['Carry-On Friendly (≤ 50 ml)', 'Light, Non-Sticky Texture', 'Clean Botanical Formula']
 
@@ -16,8 +16,8 @@ export default function Hero() {
             Not Another Magnet.
           </h1>
           <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
-            Artisanal Vietnamese-scented hand cream in a recyclable aluminum tin with a solid brass
-            lid — laser-engraved in 45 seconds.
+            Artisanal Vietnamese-scented hand cream in a recyclable aluminum tin with a printed
+            illustrated lid, framed in solid brass and laser-engraved in 45 seconds.
           </p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {BADGES.map((b) => (
@@ -33,7 +33,7 @@ export default function Hero() {
           <div className="mt-8 flex flex-wrap items-center gap-5">
             <a
               href="#customizer"
-              className="rounded-full bg-ink px-7 py-3.5 text-sm font-bold text-cream shadow-[0_14px_30px_-16px_rgba(30,58,47,0.7)] transition-all hover:-translate-y-0.5 hover:bg-ink/90"
+              className="rounded-full bg-ink px-7 py-3.5 text-sm font-bold text-cream shadow-[0_14px_30px_-16px_rgba(58,26,20,0.65)] transition-all hover:-translate-y-0.5 hover:bg-ink/90"
             >
               Design Your Keepsake
             </a>
@@ -45,11 +45,13 @@ export default function Hero() {
             </a>
           </div>
         </div>
-        <EngravedLid
-          text=""
-          className="w-36 justify-self-center shadow-[0_22px_44px_-22px_rgba(30,58,47,0.55)] sm:w-44 lg:w-60"
+        <GiftSetVisual
+          engravingOn={false}
+          engravingText=""
+          className="w-72 justify-self-center sm:w-80 lg:w-[23rem]"
         />
       </div>
     </section>
   )
 }
+
