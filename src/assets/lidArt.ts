@@ -63,59 +63,22 @@ export const LID_PHOTO: Record<string, string> = {
   cacao: lidCacao,
 }
 
-// Lid top-face ellipse measured on each 1024x1024 render of the tin seen at an angle
-// (the bottom edge of the face sits above the silhouette, on the lid's outer ridge).
-export const TIN_GEO: Record<string, TinSpot> = {
-  coffee: { cx: 511.6, cy: 433.6, rx: 360, ry: 268.4 },
-  lotus: { cx: 518.6, cy: 398.3, rx: 360, ry: 251.7 },
-  rice: { cx: 518.2, cy: 405.3, rx: 360, ry: 244.7 },
-  cacao: { cx: 515.2, cy: 416.1, rx: 360, ry: 271.9 },
-}
+// All four renders are edits of one tin, so they share the same geometry.
+// Lid top-face ellipse on the 1024x1024 tin render (the bottom edge of the face sits above
+// the silhouette, on the lid's outer ridge).
+export const TIN_GEO: TinSpot = { cx: 515.2, cy: 416.1, rx: 360, ry: 271.9 }
 
-// Engraving fitted to the middle of each render's wide brass ring band.
-export const TIN_LAYOUT: Record<string, RingLayout> = {
-  coffee: {
-    name: { radius: 0.906, fontSize: 0.12, letterSpacing: 0.09, maxArc: 1.0 },
-    emblem: { radius: 0.866, scale: 0.0056 },
-  },
-  lotus: {
-    name: { radius: 0.954, fontSize: 0.12, letterSpacing: 0.09, maxArc: 1.0 },
-    emblem: { radius: 0.9145, scale: 0.0042 },
-  },
-  rice: {
-    name: { radius: 0.972, fontSize: 0.12, letterSpacing: 0.09, maxArc: 1.0 },
-    emblem: { radius: 0.9325, scale: 0.0035 },
-  },
-  cacao: {
-    name: { radius: 0.965, fontSize: 0.12, letterSpacing: 0.09, maxArc: 1.0 },
-    emblem: { radius: 0.925, scale: 0.0036 },
-  },
+// Engraving fitted to the middle of the render's narrow brass ring band.
+export const TIN_LAYOUT: RingLayout = {
+  name: { radius: 0.965, fontSize: 0.12, letterSpacing: 0.09, maxArc: 1.0 },
+  emblem: { radius: 0.925, scale: 0.0036 },
 }
 
 // Top-down lid renders: the face circle is centred at (512, 512) with radius 360.
-export const LID_GEO: Record<string, TinSpot> = {
-  lotus: { cx: 512.4, cy: 512.2, rx: 360, ry: 360 },
-  coffee: { cx: 511.7, cy: 512.3, rx: 360, ry: 360 },
-  rice: { cx: 511.6, cy: 511.8, rx: 360, ry: 360 },
-  cacao: { cx: 512.1, cy: 512.4, rx: 360, ry: 360 },
-}
+export const LID_GEO: TinSpot = { cx: 512.1, cy: 512.4, rx: 360, ry: 360 }
 
-export const LID_LAYOUT: Record<string, RingLayout> = {
-  lotus: {
-    name: { radius: 0.807, fontSize: 0.135, letterSpacing: 0.09, maxArc: 1.05 },
-    emblem: { radius: 0.762, scale: 0.0029 },
-  },
-  coffee: {
-    name: { radius: 0.841, fontSize: 0.135, letterSpacing: 0.09, maxArc: 1.05 },
-    emblem: { radius: 0.797, scale: 0.0042 },
-  },
-  rice: {
-    name: { radius: 0.841, fontSize: 0.135, letterSpacing: 0.09, maxArc: 1.05 },
-    emblem: { radius: 0.797, scale: 0.0031 },
-  },
-  cacao: {
-    name: { radius: 0.924, fontSize: 0.135, letterSpacing: 0.09, maxArc: 1.05 },
-    emblem: { radius: 0.88, scale: 0.003 },
-  },
+export const LID_LAYOUT: RingLayout = {
+  name: { radius: 0.924, fontSize: 0.135, letterSpacing: 0.09, maxArc: 1.05 },
+  emblem: { radius: 0.88, scale: 0.003 },
 }
 

@@ -13,8 +13,6 @@ interface Props {
 
 export default function TinVisualizer({ scent, size, engravingOn, engravingText }: Props) {
   const trimmed = engravingOn ? engravingText.trim() : ''
-  const geo = TIN_GEO[scent.id] ?? TIN_GEO.lotus
-  const layout = TIN_LAYOUT[scent.id] ?? TIN_LAYOUT.lotus
   const photo = TIN_PHOTO[scent.id] ?? TIN_PHOTO.lotus
   const scale = size === '30' ? 0.9 : 1
   const label = `SENCREAM ${scent.name} hand cream, ${size} ml aluminum tin with a brass ring${
@@ -34,11 +32,11 @@ export default function TinVisualizer({ scent, size, engravingOn, engravingText 
         <img src={photo} alt="" draggable={false} className="block w-full select-none" />
         <svg viewBox="0 0 1024 1024" className="absolute inset-0 h-full w-full" aria-hidden="true">
           {/* brass lid face, foreshortened to match the render's ellipse */}
-          <g transform={`translate(${geo.cx} ${geo.cy}) scale(1 ${(geo.ry / geo.rx).toFixed(4)})`}>
+          <g transform={`translate(${TIN_GEO.cx} ${TIN_GEO.cy}) scale(1 ${(TIN_GEO.ry / TIN_GEO.rx).toFixed(4)})`}>
             <RingMark
-              R={geo.rx}
+              R={TIN_GEO.rx}
               text={trimmed}
-              layout={layout}
+              layout={TIN_LAYOUT}
               blur={0.9}
               inkOpacity={0.84}
               lightOpacity={0.45}
